@@ -1,0 +1,21 @@
+{
+    "name": "Minecraft Server",
+    "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
+    "features": {
+        "ghcr.io/devcontainers/features/java:1": {
+            "version": "17"
+        }
+    },
+    "forwardPorts": [25565, 25575],
+    "portsAttributes": {
+        "25565": {
+            "label": "Minecraft Server",
+            "onAutoForward": "notify"
+        },
+        "25575": {
+            "label": "Minecraft RCON",
+            "onAutoForward": "notify"
+        }
+    },
+    "postCreateCommand": "curl -SsL https://playit.gg/install.sh | bash"
+}
